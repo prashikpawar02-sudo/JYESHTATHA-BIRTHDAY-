@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#16002b,#43006b,#8e44ad);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 65px 20px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.small {
+  color: #f6caff;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(38px,10vw,65px);
+  margin: 20px 0;
+  text-shadow: 0 0 25px #ff9cff;
+}
+
+h2 {
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+p {
+  line-height: 1.8;
+  color: #f2dfff;
+}
+
+.btn {
+  background: linear-gradient(45deg,#ff65cf,#b64cff);
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  margin-top: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #e45bff;
+}
+
+.card {
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 22px;
+  padding: 25px;
+  max-width: 600px;
+  margin: auto;
+  backdrop-filter: blur(10px);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid #e7a1ff;
+  box-shadow: 0 0 15px #a53cff;
+}
+
+.cake {
+  font-size: 90px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-15px); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 6s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  padding: 30px;
+  color: #e9baff;
+}
+
+@media(max-width:450px) {
+  .gallery img { height: 160px; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="small">A SPECIAL DAY FOR A SPECIAL PERSON</div>
+
+  <h1>Happy Birthday 🎂</h1>
+
+  <h2>Dear Jyeshtatha ❤️</h2>
+
+  <p>
+    Today is all about you!<br>
+    A day full of happiness, love and beautiful memories.
+  </p>
+
+  <button class="btn" onclick="showSurprise()">
+    Open Your Surprise 🎁
+  </button>
+
+  <p id="surprise" style="display:none;margin-top:30px;">
+    You are truly special! ❤️<br>
+    May all your dreams come true.<br>
+    Keep Smiling Always! ✨
+  </p>
+</section>
+
+<section>
+  <div class="card">
+    <div class="cake">🎂</div>
+    <h2>Many Many Happy Returns!</h2>
+    <p>
+      Wishing you endless happiness, good health,
+      success and lots of beautiful moments.
+      May your life always shine brighter than the stars.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>Beautiful Memories 📸</h2>
+  <p style="margin-bottom:25px;">Some moments are forever special ❤️</p>
+
+  <div class="gallery">
+    <img src="photo1.jpg" alt="Memory 1">
+    <img src="photo2.jpg" alt="Memory 2">
+    <img src="photo3.jpg" alt="Memory 3">
+    <img src="photo4.jpg" alt="Memory 4">
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>A Little Message ❤️</h2>
+    <p>
+      Life becomes more beautiful when we have
+      special people around us.<br><br>
+
+      Thank you for being one of those wonderful
+      people. May this birthday bring you new
+      opportunities, unlimited joy and unforgettable memories.<br><br>
+
+      Stay Blessed. Stay Happy. Keep Shining! 💜
+    </p>
+    <h2 style="margin-top:25px;">Love You! ❤️</h2>
+  </div>
+</section>
+
+<section>
+  <h2>Make A Wish! ✨</h2>
+  <div style="font-size:65px;">🕯️🎂🕯️</div>
+  <p>May every wish in your heart come true!</p>
+</section>
+
+<footer>
+  Made with ❤️ Just For You<br>
+  © Birthday Special
+</footer>
+
+<script>
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+  document.getElementById("surprise").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "💜" : "✨";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  heart.style.animationDuration = (4 + Math.random()*4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(),8000);
+}
+
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
